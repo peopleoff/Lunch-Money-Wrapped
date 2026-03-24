@@ -1,0 +1,97 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><style id="nuxt-ui-colors">@layer theme {
+  :root, :host {
+  --ui-color-primary-50: var(--color-green-50, oklch(98.2% 0.018 155.826));
+  --ui-color-primary-100: var(--color-green-100, oklch(96.2% 0.044 156.743));
+  --ui-color-primary-200: var(--color-green-200, oklch(92.5% 0.084 155.995));
+  --ui-color-primary-300: var(--color-green-300, oklch(87.1% 0.15 154.449));
+  --ui-color-primary-400: var(--color-green-400, oklch(79.2% 0.209 151.711));
+  --ui-color-primary-500: var(--color-green-500, oklch(72.3% 0.219 149.579));
+  --ui-color-primary-600: var(--color-green-600, oklch(62.7% 0.194 149.214));
+  --ui-color-primary-700: var(--color-green-700, oklch(52.7% 0.154 150.069));
+  --ui-color-primary-800: var(--color-green-800, oklch(44.8% 0.119 151.328));
+  --ui-color-primary-900: var(--color-green-900, oklch(39.3% 0.095 152.535));
+  --ui-color-primary-950: var(--color-green-950, oklch(26.6% 0.065 152.934));
+  --ui-color-secondary-50: var(--color-blue-50, oklch(97% 0.014 254.604));
+  --ui-color-secondary-100: var(--color-blue-100, oklch(93.2% 0.032 255.585));
+  --ui-color-secondary-200: var(--color-blue-200, oklch(88.2% 0.059 254.128));
+  --ui-color-secondary-300: var(--color-blue-300, oklch(80.9% 0.105 251.813));
+  --ui-color-secondary-400: var(--color-blue-400, oklch(70.7% 0.165 254.624));
+  --ui-color-secondary-500: var(--color-blue-500, oklch(62.3% 0.214 259.815));
+  --ui-color-secondary-600: var(--color-blue-600, oklch(54.6% 0.245 262.881));
+  --ui-color-secondary-700: var(--color-blue-700, oklch(48.8% 0.243 264.376));
+  --ui-color-secondary-800: var(--color-blue-800, oklch(42.4% 0.199 265.638));
+  --ui-color-secondary-900: var(--color-blue-900, oklch(37.9% 0.146 265.522));
+  --ui-color-secondary-950: var(--color-blue-950, oklch(28.2% 0.091 267.935));
+  --ui-color-success-50: var(--color-green-50, oklch(98.2% 0.018 155.826));
+  --ui-color-success-100: var(--color-green-100, oklch(96.2% 0.044 156.743));
+  --ui-color-success-200: var(--color-green-200, oklch(92.5% 0.084 155.995));
+  --ui-color-success-300: var(--color-green-300, oklch(87.1% 0.15 154.449));
+  --ui-color-success-400: var(--color-green-400, oklch(79.2% 0.209 151.711));
+  --ui-color-success-500: var(--color-green-500, oklch(72.3% 0.219 149.579));
+  --ui-color-success-600: var(--color-green-600, oklch(62.7% 0.194 149.214));
+  --ui-color-success-700: var(--color-green-700, oklch(52.7% 0.154 150.069));
+  --ui-color-success-800: var(--color-green-800, oklch(44.8% 0.119 151.328));
+  --ui-color-success-900: var(--color-green-900, oklch(39.3% 0.095 152.535));
+  --ui-color-success-950: var(--color-green-950, oklch(26.6% 0.065 152.934));
+  --ui-color-info-50: var(--color-blue-50, oklch(97% 0.014 254.604));
+  --ui-color-info-100: var(--color-blue-100, oklch(93.2% 0.032 255.585));
+  --ui-color-info-200: var(--color-blue-200, oklch(88.2% 0.059 254.128));
+  --ui-color-info-300: var(--color-blue-300, oklch(80.9% 0.105 251.813));
+  --ui-color-info-400: var(--color-blue-400, oklch(70.7% 0.165 254.624));
+  --ui-color-info-500: var(--color-blue-500, oklch(62.3% 0.214 259.815));
+  --ui-color-info-600: var(--color-blue-600, oklch(54.6% 0.245 262.881));
+  --ui-color-info-700: var(--color-blue-700, oklch(48.8% 0.243 264.376));
+  --ui-color-info-800: var(--color-blue-800, oklch(42.4% 0.199 265.638));
+  --ui-color-info-900: var(--color-blue-900, oklch(37.9% 0.146 265.522));
+  --ui-color-info-950: var(--color-blue-950, oklch(28.2% 0.091 267.935));
+  --ui-color-warning-50: var(--color-yellow-50, oklch(98.7% 0.026 102.212));
+  --ui-color-warning-100: var(--color-yellow-100, oklch(97.3% 0.071 103.193));
+  --ui-color-warning-200: var(--color-yellow-200, oklch(94.5% 0.129 101.54));
+  --ui-color-warning-300: var(--color-yellow-300, oklch(90.5% 0.182 98.111));
+  --ui-color-warning-400: var(--color-yellow-400, oklch(85.2% 0.199 91.936));
+  --ui-color-warning-500: var(--color-yellow-500, oklch(79.5% 0.184 86.047));
+  --ui-color-warning-600: var(--color-yellow-600, oklch(68.1% 0.162 75.834));
+  --ui-color-warning-700: var(--color-yellow-700, oklch(55.4% 0.135 66.442));
+  --ui-color-warning-800: var(--color-yellow-800, oklch(47.6% 0.114 61.907));
+  --ui-color-warning-900: var(--color-yellow-900, oklch(42.1% 0.095 57.708));
+  --ui-color-warning-950: var(--color-yellow-950, oklch(28.6% 0.066 53.813));
+  --ui-color-error-50: var(--color-red-50, oklch(97.1% 0.013 17.38));
+  --ui-color-error-100: var(--color-red-100, oklch(93.6% 0.032 17.717));
+  --ui-color-error-200: var(--color-red-200, oklch(88.5% 0.062 18.334));
+  --ui-color-error-300: var(--color-red-300, oklch(80.8% 0.114 19.571));
+  --ui-color-error-400: var(--color-red-400, oklch(70.4% 0.191 22.216));
+  --ui-color-error-500: var(--color-red-500, oklch(63.7% 0.237 25.331));
+  --ui-color-error-600: var(--color-red-600, oklch(57.7% 0.245 27.325));
+  --ui-color-error-700: var(--color-red-700, oklch(50.5% 0.213 27.518));
+  --ui-color-error-800: var(--color-red-800, oklch(44.4% 0.177 26.899));
+  --ui-color-error-900: var(--color-red-900, oklch(39.6% 0.141 25.723));
+  --ui-color-error-950: var(--color-red-950, oklch(25.8% 0.092 26.042));
+  --ui-color-neutral-50: var(--color-slate-50, oklch(98.4% 0.003 247.858));
+  --ui-color-neutral-100: var(--color-slate-100, oklch(96.8% 0.007 247.896));
+  --ui-color-neutral-200: var(--color-slate-200, oklch(92.9% 0.013 255.508));
+  --ui-color-neutral-300: var(--color-slate-300, oklch(86.9% 0.022 252.894));
+  --ui-color-neutral-400: var(--color-slate-400, oklch(70.4% 0.04 256.788));
+  --ui-color-neutral-500: var(--color-slate-500, oklch(55.4% 0.046 257.417));
+  --ui-color-neutral-600: var(--color-slate-600, oklch(44.6% 0.043 257.281));
+  --ui-color-neutral-700: var(--color-slate-700, oklch(37.2% 0.044 257.287));
+  --ui-color-neutral-800: var(--color-slate-800, oklch(27.9% 0.041 260.031));
+  --ui-color-neutral-900: var(--color-slate-900, oklch(20.8% 0.042 265.755));
+  --ui-color-neutral-950: var(--color-slate-950, oklch(12.9% 0.042 264.695));
+  }
+  :root, :host, .light {
+  --ui-primary: var(--ui-color-primary-500);
+  --ui-secondary: var(--ui-color-secondary-500);
+  --ui-success: var(--ui-color-success-500);
+  --ui-info: var(--ui-color-info-500);
+  --ui-warning: var(--ui-color-warning-500);
+  --ui-error: var(--ui-color-error-500);
+  }
+  .dark {
+  --ui-primary: var(--ui-color-primary-400);
+  --ui-secondary: var(--ui-color-secondary-400);
+  --ui-success: var(--ui-color-success-400);
+  --ui-info: var(--ui-color-info-400);
+  --ui-warning: var(--ui-color-warning-400);
+  --ui-error: var(--ui-color-error-400);
+  }
+}</style><link rel="stylesheet" href="/lunch-money-wrapped/_nuxt/entry.CafOD_ZF.css" crossorigin><link rel="preload" as="fetch" crossorigin="anonymous" href="/lunch-money-wrapped/_payload.json?09590db2-ffb4-4f42-86da-fb068d97496b"><link rel="modulepreload" as="script" crossorigin href="/lunch-money-wrapped/_nuxt/BiLrZqts.js"><link rel="modulepreload" as="script" crossorigin href="/lunch-money-wrapped/_nuxt/DsLszETy.js"><link rel="modulepreload" as="script" crossorigin href="/lunch-money-wrapped/_nuxt/CDzjx9pr.js"><link rel="modulepreload" as="script" crossorigin href="/lunch-money-wrapped/_nuxt/Dns9CUnL.js"><script type="module" src="/lunch-money-wrapped/_nuxt/BiLrZqts.js" crossorigin></script><link rel="icon" type="image/svg+xml" href="/lunch-money-wrapped/favicon.svg"><title>Lunch Money Wrapped</title><meta name="description" content="Spotify Wrapped-style monthly spending recaps for your household."><script>"use strict";(()=>{const t=window,e=document.documentElement,c=["dark","light"],n=getStorageValue("localStorage","nuxt-color-mode")||"system";let i=n==="system"?u():n;const r=e.getAttribute("data-color-mode-forced");r&&(i=r),l(i),t["__NUXT_COLOR_MODE__"]={preference:n,value:i,getColorScheme:u,addColorScheme:l,removeColorScheme:d};function l(o){const s=""+o+"",a="";e.classList?e.classList.add(s):e.className+=" "+s,a&&e.setAttribute("data-"+a,o)}function d(o){const s=""+o+"",a="";e.classList?e.classList.remove(s):e.className=e.className.replace(new RegExp(s,"g"),""),a&&e.removeAttribute("data-"+a)}function f(o){return t.matchMedia("(prefers-color-scheme"+o+")")}function u(){if(t.matchMedia&&f("").media!=="not all"){for(const o of c)if(f(":"+o).matches)return o}return"light"}})();function getStorageValue(t,e){switch(t){case"localStorage":return window.localStorage.getItem(e);case"sessionStorage":return window.sessionStorage.getItem(e);case"cookie":return getCookie(e);default:return null}}function getCookie(t){const c=("; "+window.document.cookie).split("; "+t+"=");if(c.length===2)return c.pop()?.split(";").shift()}</script></head><body><div id="__nuxt" class="isolate"><!--[--><!--[--><!--[--><!--[--><!--[--><div class="grain-overlay relative min-h-screen bg-linear-to-b from-gray-950 via-gray-950 to-violet-950/50 text-white"><div class="deco-circle bg-violet-600/20 top-20 -left-32 h-64 w-64"></div><div class="deco-circle bg-pink-600/20 top-40 -right-20 h-48 w-48"></div><div class="deco-circle bg-amber-600/15 bottom-20 left-1/3 h-56 w-56"></div><!----><div class="relative mx-auto max-w-2xl px-6 py-16"><h1 class="mb-2 text-center font-display text-7xl font-black tracking-tight"><span class="bg-linear-to-r from-violet-400 via-pink-400 to-amber-400 bg-clip-text text-transparent"> Lunch Money Wrapped </span></h1><p class="mb-12 text-center text-lg text-gray-400">2025 Monthly Recaps </p><div class="grid grid-cols-3 gap-4 sm:grid-cols-4"><!--[--><a href="/lunch-money-wrapped/recap/2025-01" class="animate-fade-up group relative flex flex-col items-center justify-center rounded-2xl p-8 transition-all duration-200 bg-linear-to-br from-violet-600 to-purple-800 hover:scale-105 cursor-pointer shadow-lg" style="animation-delay:60ms;"><span class="font-display text-4xl font-black text-white drop-shadow">Jan</span><span class="absolute -top-1 -right-1 h-3 w-3 rounded-full bg-white opacity-0 group-hover:opacity-100 transition-opacity"></span></a><a href="/lunch-money-wrapped/recap/2025-02" class="animate-fade-up group relative flex flex-col items-center justify-center rounded-2xl p-8 transition-all duration-200 bg-linear-to-br from-blue-600 to-indigo-800 hover:scale-105 cursor-pointer shadow-lg" style="animation-delay:120ms;"><span class="font-display text-4xl font-black text-white drop-shadow">Feb</span><span class="absolute -top-1 -right-1 h-3 w-3 rounded-full bg-white opacity-0 group-hover:opacity-100 transition-opacity"></span></a><a href="/lunch-money-wrapped/recap/2025-03" class="animate-fade-up group relative flex flex-col items-center justify-center rounded-2xl p-8 transition-all duration-200 bg-linear-to-br from-teal-500 to-cyan-800 hover:scale-105 cursor-pointer shadow-lg" style="animation-delay:180ms;"><span class="font-display text-4xl font-black text-white drop-shadow">Mar</span><span class="absolute -top-1 -right-1 h-3 w-3 rounded-full bg-white opacity-0 group-hover:opacity-100 transition-opacity"></span></a><a href="/lunch-money-wrapped/recap/2025-04" class="animate-fade-up group relative flex flex-col items-center justify-center rounded-2xl p-8 transition-all duration-200 bg-linear-to-br from-emerald-500 to-green-800 hover:scale-105 cursor-pointer shadow-lg" style="animation-delay:240ms;"><span class="font-display text-4xl font-black text-white drop-shadow">Apr</span><span class="absolute -top-1 -right-1 h-3 w-3 rounded-full bg-white opacity-0 group-hover:opacity-100 transition-opacity"></span></a><a href="/lunch-money-wrapped/recap/2025-05" class="animate-fade-up group relative flex flex-col items-center justify-center rounded-2xl p-8 transition-all duration-200 bg-linear-to-br from-lime-500 to-emerald-700 hover:scale-105 cursor-pointer shadow-lg" style="animation-delay:300ms;"><span class="font-display text-4xl font-black text-white drop-shadow">May</span><span class="absolute -top-1 -right-1 h-3 w-3 rounded-full bg-white opacity-0 group-hover:opacity-100 transition-opacity"></span></a><a href="/lunch-money-wrapped/recap/2025-06" class="animate-fade-up group relative flex flex-col items-center justify-center rounded-2xl p-8 transition-all duration-200 bg-linear-to-br from-amber-500 to-yellow-700 hover:scale-105 cursor-pointer shadow-lg" style="animation-delay:360ms;"><span class="font-display text-4xl font-black text-white drop-shadow">Jun</span><span class="absolute -top-1 -right-1 h-3 w-3 rounded-full bg-white opacity-0 group-hover:opacity-100 transition-opacity"></span></a><a class="animate-fade-up group relative flex flex-col items-center justify-center rounded-2xl p-8 transition-all duration-200 bg-gray-800/50 cursor-default opacity-40" style="animation-delay:420ms;"><span class="font-display text-4xl font-black text-white drop-shadow">Jul</span><!----></a><a class="animate-fade-up group relative flex flex-col items-center justify-center rounded-2xl p-8 transition-all duration-200 bg-gray-800/50 cursor-default opacity-40" style="animation-delay:480ms;"><span class="font-display text-4xl font-black text-white drop-shadow">Aug</span><!----></a><a class="animate-fade-up group relative flex flex-col items-center justify-center rounded-2xl p-8 transition-all duration-200 bg-gray-800/50 cursor-default opacity-40" style="animation-delay:540ms;"><span class="font-display text-4xl font-black text-white drop-shadow">Sep</span><!----></a><a class="animate-fade-up group relative flex flex-col items-center justify-center rounded-2xl p-8 transition-all duration-200 bg-gray-800/50 cursor-default opacity-40" style="animation-delay:600ms;"><span class="font-display text-4xl font-black text-white drop-shadow">Oct</span><!----></a><a class="animate-fade-up group relative flex flex-col items-center justify-center rounded-2xl p-8 transition-all duration-200 bg-gray-800/50 cursor-default opacity-40" style="animation-delay:660ms;"><span class="font-display text-4xl font-black text-white drop-shadow">Nov</span><!----></a><a class="animate-fade-up group relative flex flex-col items-center justify-center rounded-2xl p-8 transition-all duration-200 bg-gray-800/50 cursor-default opacity-40" style="animation-delay:720ms;"><span class="font-display text-4xl font-black text-white drop-shadow">Dec</span><!----></a><!--]--></div></div><!----></div><!--]--><!--]--><!--[--><!--]--><!--v-if--><!--]--><!--[--><!--]--><!--]--><!--]--></div><div id="teleports"></div><script>window.__NUXT__={};window.__NUXT__.config={public:{demoMode:true},app:{baseURL:"/lunch-money-wrapped/",buildId:"09590db2-ffb4-4f42-86da-fb068d97496b",buildAssetsDir:"/_nuxt/",cdnURL:""}}</script><script type="application/json" data-nuxt-data="nuxt-app" data-ssr="true" id="__NUXT_DATA__" data-src="/lunch-money-wrapped/_payload.json?09590db2-ffb4-4f42-86da-fb068d97496b">[{"state":1,"once":8,"_errors":9,"serverRendered":5,"path":11,"prerenderedAt":12},["Reactive",2],{"$scolor-mode":3,"$stoasts":7},{"preference":4,"value":4,"unknown":5,"forced":6},"system",true,false,[],["Set"],["ShallowReactive",10],{"$fQ4arpMJHdxT6QcbCpF1D2DXAj3lSxLjtUUo3F7w0iyE":-1},"/",1772767487156]</script></body></html>
