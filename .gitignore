@@ -1,0 +1,32 @@
+# Nuxt dev/build outputs
+.output
+.data
+.nuxt
+.nitro
+.cache
+dist
+
+# Node dependencies
+node_modules
+
+# Logs
+logs
+*.log
+
+# Misc
+.DS_Store
+.fleet
+.idea
+.vscode
+
+# Lunch Money OpenAPI spec (local reference only)
+api-1.json
+
+
+# Runtime config (written by settings page)
+data/
+
+.playwright-mcp/
+.claude/
+CLAUDE.md
+.claude/*
