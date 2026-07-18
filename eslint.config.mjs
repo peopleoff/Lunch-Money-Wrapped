@@ -19,7 +19,7 @@ export default withNuxt(
       "**/migrations/*",
       "**/components/ui/*",
       "**/database.types.ts", // Auto-generated Supabase types
-      "*.md",
+      "**/*.md",
     ],
   }),
   {

@@ -1,5 +1,6 @@
-import { readFileSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
+
 import type { AppConfig } from "../../shared/types/config";
 
 const CONFIG_PATH = join(process.cwd(), "data", "config.json");
@@ -7,9 +8,11 @@ const CONFIG_PATH = join(process.cwd(), "data", "config.json");
 let _cachedConfig: AppConfig | null = null;
 
 export function loadConfig(): AppConfig | null {
-  if (_cachedConfig) return _cachedConfig;
+  if (_cachedConfig)
+    return _cachedConfig;
 
-  if (!existsSync(CONFIG_PATH)) return null;
+  if (!existsSync(CONFIG_PATH))
+    return null;
 
   try {
     const raw = readFileSync(CONFIG_PATH, "utf-8");
@@ -41,7 +44,8 @@ export function getHasHousehold(): boolean {
 
 export function getPersonNames(): string[] {
   const config = loadConfig();
-  if (!config || config.persons.length === 0) return [];
+  if (!config || config.persons.length === 0)
+    return [];
   return config.persons.map(p => p.name);
 }
 

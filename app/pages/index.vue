@@ -1,11 +1,11 @@
 <script setup lang="ts">
 useSeoMeta({
   description: "Spotify Wrapped-style monthly spending recaps for your household.",
-})
+});
 
 // Check if API key is configured
-const { data: config } = await useFetch("/api/config")
-const showWelcome = computed(() => !config.value?.hasApiKey)
+const { data: config } = await useFetch("/api/config");
+const showWelcome = computed(() => !config.value?.hasApiKey);
 
 const currentYear = 2026;
 const currentMonth = new Date().getMonth() + 1;

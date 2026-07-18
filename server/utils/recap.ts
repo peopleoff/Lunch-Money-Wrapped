@@ -246,7 +246,8 @@ export async function computeRecap(year: number, month: number): Promise<RecapDa
         };
       }
     }
-    if (biggest) biggestPerPerson = [biggest];
+    if (biggest)
+      biggestPerPerson = [biggest];
   }
 
   // Income computation — only count transactions in income categories

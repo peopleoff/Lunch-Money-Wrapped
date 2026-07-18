@@ -10,12 +10,14 @@ useHead({
   title: computed(() =>
     recap.value ? `${recap.value.monthName} ${recap.value.year}` : "Loading...",
   ),
-})
+});
 
 const slides = computed(() => {
-  if (!recap.value) return [];
+  if (!recap.value)
+    return [];
   const list = ["intro", "total"];
-  if (recap.value.hasHousehold) list.push("persons");
+  if (recap.value.hasHousehold)
+    list.push("persons");
   list.push("categories", "biggest", "comparison", "income", "outro");
   return list;
 });

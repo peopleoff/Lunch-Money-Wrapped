@@ -156,7 +156,9 @@ async function saveNow() {
       },
     });
     autoSaveStatus.value = "saved";
-    setTimeout(() => { autoSaveStatus.value = "idle"; }, 2000);
+    setTimeout(() => {
+      autoSaveStatus.value = "idle";
+    }, 2000);
   }
   catch {
     autoSaveStatus.value = "error";
@@ -266,7 +268,7 @@ function accountLabel(account: Account): string {
             variant="ghost"
             size="xs"
             icon="i-lucide-trash-2"
-            @click="confirmDeleteKey = true"
+            @click="confirmDeleteKey = true;"
           >
             Remove
           </UButton>
@@ -317,7 +319,7 @@ function accountLabel(account: Account): string {
                 variant="ghost"
                 size="sm"
                 icon="i-lucide-trash-2"
-                @click="confirmDeletePerson = i"
+                @click="confirmDeletePerson = i;"
               />
             </div>
             <div v-if="accounts.length > 0" class="space-y-1">
@@ -393,7 +395,7 @@ function accountLabel(account: Account): string {
           <UButton
             color="neutral"
             variant="subtle"
-            @click="confirmDeleteKey = false"
+            @click="confirmDeleteKey = false;"
           >
             Cancel
           </UButton>
@@ -420,7 +422,7 @@ function accountLabel(account: Account): string {
           <UButton
             color="neutral"
             variant="subtle"
-            @click="confirmDeletePerson = null"
+            @click="confirmDeletePerson = null;"
           >
             Cancel
           </UButton>
