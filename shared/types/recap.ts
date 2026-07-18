@@ -10,6 +10,14 @@ export type PersonBreakdown = {
   topTransactions: { payee: string; amountCents: number; count: number }[];
 };
 
+export type PersonIncomeSplit = {
+  name: string;
+  incomeCents: number;
+  spentCents: number;
+  spentPercent: number | null; // null when incomeCents <= 0
+  hasIncome: boolean;
+};
+
 export type CategoryBreakdown = {
   categoryId: number;
   name: string;
@@ -63,6 +71,7 @@ export type RecapData = {
   transactionCount: number;
   hasHousehold: boolean;
   persons: PersonBreakdown[];
+  personIncomeSplits: PersonIncomeSplit[];
   topCategories: CategoryBreakdown[];
   biggestPerPerson: BiggestPurchase[];
   comparison: MonthComparison | null;

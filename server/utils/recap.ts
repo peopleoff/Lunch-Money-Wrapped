@@ -1,5 +1,5 @@
 import type { CategoriesResponse, TransactionsResponse } from "../../shared/types/lunchmoney";
-import type { BiggestPurchase, CategoryAccumulator, CategoryBreakdown, IncomeData, MonthComparison, PersonBreakdown, RecapData } from "../../shared/types/recap";
+import type { BiggestPurchase, CategoryAccumulator, CategoryBreakdown, IncomeData, MonthComparison, PersonBreakdown, PersonIncomeSplit, RecapData } from "../../shared/types/recap";
 import type { LmCategory, LmTransaction } from "../../shared/utils/schemas";
 
 // getMonthName is auto-imported from shared/utils/constants
@@ -50,6 +50,51 @@ function shouldInclude(tx: LmTransaction): boolean {
   if (tx.is_split_parent)
     return false;
   return true;
+}
+
+export type TxForPersonSplit = Pick<LmTransaction, "to_base" | "plaid_account_id" | "manual_account_id">;
+
+/**
+ * Group expense and income transactions per person and compute each person's
+ * spend as a percent of their own income. Pure — the person resolver is
+ * injected so this is testable without config or network.
+ */
+export function buildPersonIncomeSplits(
+  personNames: string[],
+  expenses: TxForPersonSplit[],
+  incomeTransactions: TxForPersonSplit[],
+  getPerson: (tx: TxForPersonSplit) => string | null,
+): PersonIncomeSplit[] {
+  const spendCentsByPerson = new Map<string, number>();
+  for (const tx of expenses) {
+    const person = getPerson(tx);
+    if (person === null)
+      continue;
+    spendCentsByPerson.set(person, (spendCentsByPerson.get(person) ?? 0) + toCents(tx.to_base));
+  }
+
+  const incomeCentsByPerson = new Map<string, number>();
+  for (const tx of incomeTransactions) {
+    const person = getPerson(tx);
+    if (person === null)
+      continue;
+    incomeCentsByPerson.set(person, (incomeCentsByPerson.get(person) ?? 0) + Math.abs(toCents(tx.to_base)));
+  }
+
+  return personNames
+    .map((name) => {
+      const incomeCents = incomeCentsByPerson.get(name) ?? 0;
+      const spentCents = spendCentsByPerson.get(name) ?? 0;
+      const hasIncome = incomeCents > 0;
+      return {
+        name,
+        incomeCents,
+        spentCents,
+        spentPercent: hasIncome ? Math.round((spentCents / incomeCents) * 100) : null,
+        hasIncome,
+      };
+    })
+    .filter(p => p.hasIncome || p.spentCents !== 0);
 }
 
 export async function computeRecap(year: number, month: number): Promise<RecapData> {
@@ -280,6 +325,17 @@ export async function computeRecap(year: number, month: number): Promise<RecapDa
     };
   }
 
+  // Per-person spend vs. own income (only when household config exists)
+  let personIncomeSplits: PersonIncomeSplit[] = [];
+  if (hasHousehold) {
+    personIncomeSplits = buildPersonIncomeSplits(
+      getPersonNames(),
+      expenses,
+      incomeTransactions,
+      getPersonForTransaction,
+    );
+  }
+
   return {
     year,
     month,
@@ -291,6 +347,7 @@ export async function computeRecap(year: number, month: number): Promise<RecapDa
     transactionCount: expenses.length,
     hasHousehold,
     persons,
+    personIncomeSplits,
     topCategories,
     biggestPerPerson,
     comparison: null, // Filled in by the API route handler

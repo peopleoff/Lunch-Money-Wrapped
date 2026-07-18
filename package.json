@@ -10,7 +10,8 @@
     "postinstall": "nuxt prepare",
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
-    "typecheck": "nuxt typecheck"
+    "typecheck": "nuxt typecheck",
+    "test": "vitest run"
   },
   "dependencies": {
     "@nuxt/eslint": "^1.15.2",
@@ -24,6 +25,7 @@
   "devDependencies": {
     "@antfu/eslint-config": "^7.6.1",
     "eslint": "^9.39.3",
-    "eslint-plugin-format": "^2.0.1"
+    "eslint-plugin-format": "^2.0.1",
+    "vitest": "^4.1.10"
   }
 }
