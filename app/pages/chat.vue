@@ -80,9 +80,12 @@ async function send(text?: string) {
   finally {
     sending.value = false;
     toolStatus.value = "";
-    // Drop an empty assistant bubble if the request failed before any text
-    if (current.content === "")
-      messages.value.pop();
+    // Drop an empty assistant bubble if the request failed before any text.
+    // Remove by identity (not a blind pop) in case "New chat" reassigned
+    // messages.value while this request was still in flight.
+    const idx = messages.value.indexOf(current);
+    if (current.content === "" && idx !== -1)
+      messages.value.splice(idx, 1);
     await scrollToBottom();
   }
 }
@@ -121,6 +124,7 @@ function newChat() {
           variant="subtle"
           size="sm"
           icon="i-lucide-plus"
+          :disabled="sending"
           @click="newChat"
         >
           New chat
