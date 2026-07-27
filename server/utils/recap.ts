@@ -35,11 +35,11 @@ export async function fetchCategories(): Promise<LmCategory[]> {
   return data.categories;
 }
 
-function toCents(toBase: number): number {
+export function toCents(toBase: number): number {
   return Math.round(toBase * 100);
 }
 
-function shouldInclude(tx: LmTransaction): boolean {
+export function shouldInclude(tx: LmTransaction): boolean {
   // Skip pending transactions
   if (tx.is_pending)
     return false;
