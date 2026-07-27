@@ -11,6 +11,14 @@ export default defineEventHandler(async (event) => {
     }
   }
 
+  // If the Anthropic key is empty, preserve the existing one from the saved config
+  if (!body.anthropicApiKey) {
+    const existing = loadConfig();
+    if (existing?.anthropicApiKey) {
+      body.anthropicApiKey = existing.anthropicApiKey;
+    }
+  }
+
   saveConfig(body);
 
   return { ok: true };

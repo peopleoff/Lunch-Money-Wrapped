@@ -9,4 +9,5 @@ export type LunchMoneyWrappedConfig = {
 
 export type AppConfig = LunchMoneyWrappedConfig & {
   lunchMoneyApiKey: string;
+  anthropicApiKey?: string;
 };

@@ -51,6 +51,7 @@ export type LmCategory = z.infer<typeof lmCategorySchema>;
 // App config schema for settings page
 export const appConfigSchema = z.object({
   lunchMoneyApiKey: z.string().default(""),
+  anthropicApiKey: z.string().default(""),
   persons: z.array(z.object({
     name: z.string().min(1, "Name is required"),
     accountIds: z.array(z.number()),
