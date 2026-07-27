@@ -43,10 +43,10 @@ export default defineEventHandler(async (event) => {
 
   const runner = client.beta.messages.toolRunner({
     model: "claude-opus-5",
-    max_tokens: 8192,
+    max_tokens: 32000,
     system: buildSystemPrompt({
       personNames: getPersonNames(),
-      today: new Date().toISOString().slice(0, 10),
+      today: new Intl.DateTimeFormat("en-CA").format(new Date()),
     }),
     tools: buildChatTools(),
     messages,
@@ -57,6 +57,7 @@ export default defineEventHandler(async (event) => {
   // Drive the runner in the background; the SSE response returns immediately.
   (async () => {
     try {
+      let finalMessage: Anthropic.Beta.BetaMessage | undefined;
       for await (const messageStream of runner) {
         for await (const ev of messageStream) {
           if (ev.type === "content_block_start" && ev.content_block.type === "tool_use")
@@ -64,8 +65,19 @@ export default defineEventHandler(async (event) => {
           else if (ev.type === "content_block_delta" && ev.delta.type === "text_delta")
             await push({ type: "text", text: ev.delta.text });
         }
+        finalMessage = await messageStream.finalMessage();
       }
-      await push({ type: "done" });
+
+      if (finalMessage?.stop_reason === "max_tokens") {
+        await push({ type: "text", text: "\n\n*(Answer truncated — try a narrower question.)*" });
+        await push({ type: "done" });
+      }
+      else if (finalMessage?.stop_reason === "refusal") {
+        await push({ type: "error", message: "Claude declined to answer this question." });
+      }
+      else {
+        await push({ type: "done" });
+      }
     }
     catch (err) {
       if (!abort.signal.aborted)

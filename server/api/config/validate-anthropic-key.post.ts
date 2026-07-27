@@ -14,11 +14,7 @@ export default defineEventHandler(async (event) => {
 
     // Save the key immediately on successful validation
     const existing = loadConfig();
-    saveConfig({
-      lunchMoneyApiKey: existing?.lunchMoneyApiKey ?? "",
-      persons: existing?.persons ?? [],
-      anthropicApiKey: apiKey,
-    });
+    saveConfig({ lunchMoneyApiKey: "", persons: [], ...existing, anthropicApiKey: apiKey });
 
     return { valid: true };
   }

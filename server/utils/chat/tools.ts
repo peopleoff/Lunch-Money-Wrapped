@@ -46,7 +46,7 @@ export function buildChatTools() {
       end_date: dateSchema.describe("Inclusive range end, YYYY-MM-DD"),
       category: z.string().optional().describe("Filter by category name (case-insensitive exact match)"),
       person: z.string().optional().describe("Filter by household member name"),
-      account_id: z.number().optional().describe("Filter by Lunch Money account id"),
+      account_id: z.number().optional().describe("Filter by Lunch Money account id (matches either bank-synced or manual account ids; if the two sequences collide, results may include both accounts)"),
       limit: z.number().int().min(1).max(200).default(50).describe("Max rows to return (default 50, max 200)"),
     }),
     run: async ({ start_date, end_date, category, person, account_id, limit }) => {
