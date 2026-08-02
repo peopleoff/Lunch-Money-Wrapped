@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 
 import type { LmTransaction } from "../../shared/utils/schemas";
 
-import { accountKeyFor, dayDiff, findDuplicateGroups, normalizePayee, parseAmountCents } from "./duplicates";
+import { accountKeyFor, dayDiff, filterGroupsToMonth, findDuplicateGroups, normalizePayee, parseAmountCents } from "./duplicates";
 
 describe("normalizePayee", () => {
   it("lowercases and trims", () => {
@@ -163,5 +163,19 @@ describe("findDuplicateGroups", () => {
     const late = tx({ date: "2026-07-12" });
     const early = tx({ date: "2026-07-10" });
     expect(findDuplicateGroups([late, early], { windowDays: 3 })).toEqual([[early, late]]);
+  });
+});
+
+describe("filterGroupsToMonth", () => {
+  it("keeps groups with at least one transaction in the month", () => {
+    const straddling = [tx({ date: "2026-06-30" }), tx({ date: "2026-07-01" })];
+    const outside = [tx({ date: "2026-06-28" }), tx({ date: "2026-06-29" })];
+    expect(filterGroupsToMonth([straddling, outside], 2026, 7)).toEqual([straddling]);
+  });
+
+  it("zero-pads the month when matching", () => {
+    const group = [tx({ date: "2026-07-10" }), tx({ date: "2026-07-11" })];
+    expect(filterGroupsToMonth([group], 2026, 7)).toEqual([group]);
+    expect(filterGroupsToMonth([group], 2026, 12)).toEqual([]);
   });
 });

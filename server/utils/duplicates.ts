@@ -74,3 +74,17 @@ export function findDuplicateGroups(
   }
   return groups;
 }
+
+/**
+ * Keep only groups with at least one transaction inside the target month.
+ * The scan fetches a widened date range so boundary pairs are caught; this
+ * drops groups that live entirely in the padding.
+ */
+export function filterGroupsToMonth(
+  groups: LmTransaction[][],
+  year: number,
+  month: number,
+): LmTransaction[][] {
+  const prefix = `${year}-${String(month).padStart(2, "0")}`;
+  return groups.filter(group => group.some(tx => tx.date.startsWith(prefix)));
+}
