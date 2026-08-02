@@ -1,7 +1,8 @@
 import { describe, expect, it } from "vitest";
+
 import type { LmTransaction } from "../../shared/utils/schemas";
 
-import { accountKeyFor, dayDiff, normalizePayee, parseAmountCents, findDuplicateGroups } from "./duplicates";
+import { accountKeyFor, dayDiff, findDuplicateGroups, normalizePayee, parseAmountCents } from "./duplicates";
 
 describe("normalizePayee", () => {
   it("lowercases and trims", () => {
