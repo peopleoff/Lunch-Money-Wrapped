@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
+import type { LmTransaction } from "../../shared/utils/schemas";
 
-import { accountKeyFor, dayDiff, normalizePayee, parseAmountCents } from "./duplicates";
+import { accountKeyFor, dayDiff, normalizePayee, parseAmountCents, findDuplicateGroups } from "./duplicates";
 
 describe("normalizePayee", () => {
   it("lowercases and trims", () => {
@@ -52,5 +53,114 @@ describe("dayDiff", () => {
     expect(dayDiff("2026-07-01", "2026-07-04")).toBe(3);
     expect(dayDiff("2026-07-31", "2026-08-01")).toBe(1);
     expect(dayDiff("2026-07-10", "2026-07-10")).toBe(0);
+  });
+});
+
+let nextId = 1;
+function tx(overrides: Partial<LmTransaction> = {}): LmTransaction {
+  return {
+    id: nextId++,
+    date: "2026-07-10",
+    amount: "12.34",
+    currency: "usd",
+    to_base: 12.34,
+    payee: "Starbucks",
+    original_name: null,
+    category_id: null,
+    notes: null,
+    status: "reviewed",
+    is_pending: false,
+    is_split_parent: false,
+    split_parent_id: null,
+    is_group_parent: false,
+    group_parent_id: null,
+    plaid_account_id: 1,
+    manual_account_id: null,
+    tag_ids: [],
+    ...overrides,
+  };
+}
+
+describe("findDuplicateGroups", () => {
+  it("groups same account/amount/payee within the window", () => {
+    const a = tx({ date: "2026-07-10" });
+    const b = tx({ date: "2026-07-12" });
+    const groups = findDuplicateGroups([a, b], { windowDays: 3 });
+    expect(groups).toEqual([[a, b]]);
+  });
+
+  it("returns no groups when dates exceed the window", () => {
+    const groups = findDuplicateGroups(
+      [tx({ date: "2026-07-01" }), tx({ date: "2026-07-10" })],
+      { windowDays: 3 },
+    );
+    expect(groups).toEqual([]);
+  });
+
+  it("windowDays 0 matches same-day only", () => {
+    const a = tx({ date: "2026-07-10" });
+    const b = tx({ date: "2026-07-10" });
+    const c = tx({ date: "2026-07-11" });
+    const groups = findDuplicateGroups([a, b, c], { windowDays: 0 });
+    expect(groups).toEqual([[a, b]]);
+  });
+
+  it("chains consecutive dates each within the window", () => {
+    const a = tx({ date: "2026-07-10" });
+    const b = tx({ date: "2026-07-12" });
+    const c = tx({ date: "2026-07-14" });
+    const groups = findDuplicateGroups([a, b, c], { windowDays: 2 });
+    expect(groups).toEqual([[a, b, c]]);
+  });
+
+  it("splits a bucket into separate clusters at a gap larger than the window", () => {
+    const a = tx({ date: "2026-07-01" });
+    const b = tx({ date: "2026-07-02" });
+    const c = tx({ date: "2026-07-20" });
+    const d = tx({ date: "2026-07-21" });
+    const groups = findDuplicateGroups([a, b, c, d], { windowDays: 3 });
+    expect(groups).toEqual([[a, b], [c, d]]);
+  });
+
+  it("matches payees that normalize to the same string", () => {
+    const a = tx({ payee: "STARBUCKS #1234" });
+    const b = tx({ payee: "Starbucks" });
+    expect(findDuplicateGroups([a, b], { windowDays: 0 })).toHaveLength(1);
+  });
+
+  it("falls back to original_name when payee is null", () => {
+    const a = tx({ payee: null, original_name: "Starbucks" });
+    const b = tx({ payee: "Starbucks" });
+    expect(findDuplicateGroups([a, b], { windowDays: 0 })).toHaveLength(1);
+  });
+
+  it("does not match across different accounts", () => {
+    const a = tx({ plaid_account_id: 1 });
+    const b = tx({ plaid_account_id: 2 });
+    expect(findDuplicateGroups([a, b], { windowDays: 3 })).toEqual([]);
+  });
+
+  it("does not match different amounts or currencies", () => {
+    const a = tx({ amount: "12.34" });
+    const b = tx({ amount: "12.35" });
+    const c = tx({ amount: "12.34", currency: "eur" });
+    expect(findDuplicateGroups([a, b, c], { windowDays: 3 })).toEqual([]);
+  });
+
+  it("excludes pending, group children, and split parents", () => {
+    const a = tx();
+    const groups = findDuplicateGroups([
+      a,
+      tx({ is_pending: true }),
+      tx({ group_parent_id: 99 }),
+      tx({ is_split_parent: true }),
+    ], { windowDays: 3 });
+    expect(groups).toEqual([]);
+  });
+
+  it("sorts unordered input by date within a group", () => {
+    const late = tx({ date: "2026-07-12" });
+    const early = tx({ date: "2026-07-10" });
+    expect(findDuplicateGroups([late, early], { windowDays: 3 })).toEqual([[early, late]]);
   });
 });
