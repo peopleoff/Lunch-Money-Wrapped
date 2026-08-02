@@ -121,7 +121,7 @@ function formatDate(iso: string): string {
         <!-- Group cards -->
         <div
           v-for="(group, gi) in data.groups"
-          :key="`${slug}-${gi}`"
+          :key="group.transactions[0]?.id ?? gi"
           class="animate-fade-up mb-4 rounded-2xl bg-white/5 p-5 ring-1 ring-white/10"
           :style="{ animationDelay: `${gi * 60}ms` }"
         >
