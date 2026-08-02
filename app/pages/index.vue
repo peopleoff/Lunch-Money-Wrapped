@@ -44,8 +44,14 @@ const months = computed(() =>
     <div class="deco-circle bg-pink-600/20 top-40 -right-20 h-48 w-48" />
     <div class="deco-circle bg-amber-600/15 bottom-20 left-1/3 h-56 w-56" />
 
-    <!-- Chat + Settings links -->
+    <!-- Duplicates + Chat + Settings links -->
     <div class="fixed top-5 right-5 z-50 flex gap-2">
+      <NuxtLink
+        to="/duplicates"
+        class="flex h-10 w-10 items-center justify-center rounded-xl bg-white/10 text-white/40 transition-colors hover:bg-white/20 hover:text-white"
+      >
+        <UIcon name="i-lucide-copy" class="h-5 w-5" />
+      </NuxtLink>
       <NuxtLink
         to="/chat"
         class="flex h-10 w-10 items-center justify-center rounded-xl bg-white/10 text-white/40 transition-colors hover:bg-white/20 hover:text-white"
