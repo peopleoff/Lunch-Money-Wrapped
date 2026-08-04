@@ -2,6 +2,7 @@ export type DuplicateTransaction = {
   id: number;
   date: string;
   payee: string | null;
+  originalName: string | null; // raw bank string, shown when it differs from payee
   categoryName: string | null;
   status: string;
   notes: string | null;

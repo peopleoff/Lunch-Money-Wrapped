@@ -62,6 +62,7 @@ export default defineEventHandler(async (event): Promise<DuplicatesResponse> => 
           id: tx.id,
           date: tx.date,
           payee: tx.payee ?? tx.original_name,
+          originalName: tx.original_name,
           categoryName: tx.category_id !== null ? categoryNames.get(tx.category_id) ?? null : null,
           status: tx.status,
           notes: tx.notes,

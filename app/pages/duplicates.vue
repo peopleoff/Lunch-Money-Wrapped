@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { DuplicatesResponse } from "~~/shared/types/duplicates";
+import type { DuplicateGroup, DuplicatesResponse } from "~~/shared/types/duplicates";
 
 useHead({ title: "Duplicate Check" });
 useSeoMeta({
@@ -41,8 +41,30 @@ function formatCentsExact(cents: number, currency: string): string {
 }
 
 function formatDate(iso: string): string {
-  const [, m, d] = iso.split("-");
-  return `${MONTH_NAMES_SHORT[Number(m) - 1]} ${Number(d)}`;
+  const [y, m, d] = iso.split("-");
+  return `${MONTH_NAMES_SHORT[Number(m) - 1]} ${Number(d)}, ${y}`;
+}
+
+// Link to the Lunch Money month view containing the group's first transaction
+function lunchMoneyUrl(group: DuplicateGroup): string {
+  const [y, m] = (group.transactions[0]?.date ?? slug.value).split("-");
+  return `https://my.lunchmoney.app/transactions/${y}/${m}`;
+}
+
+const copiedId = ref<number | null>(null);
+let copiedTimer: ReturnType<typeof setTimeout> | undefined;
+async function copyId(id: number) {
+  try {
+    await navigator.clipboard.writeText(String(id));
+  }
+  catch {
+    return;
+  }
+  copiedId.value = id;
+  clearTimeout(copiedTimer);
+  copiedTimer = setTimeout(() => {
+    copiedId.value = null;
+  }, 1500);
 }
 </script>
 
@@ -133,6 +155,15 @@ function formatDate(iso: string): string {
               <p class="text-sm text-gray-400">
                 {{ group.accountName ?? "No account" }}
               </p>
+              <a
+                :href="lunchMoneyUrl(group)"
+                target="_blank"
+                rel="noopener"
+                class="mt-1 inline-flex items-center gap-1 text-xs text-violet-300/70 transition-colors hover:text-violet-200"
+              >
+                Open in Lunch Money
+                <UIcon name="i-lucide-external-link" class="h-3 w-3" />
+              </a>
             </div>
             <div class="text-right">
               <p class="font-display text-xl font-black">
@@ -147,25 +178,42 @@ function formatDate(iso: string): string {
             <li
               v-for="t in group.transactions"
               :key="t.id"
-              class="flex items-center justify-between gap-4 py-2 text-sm"
+              class="py-2 text-sm"
             >
-              <div class="flex items-center gap-3">
-                <span class="w-14 shrink-0 text-gray-300">{{ formatDate(t.date) }}</span>
-                <span class="text-gray-400">{{ t.categoryName ?? "Uncategorized" }}</span>
-                <span
-                  v-if="t.status === 'unreviewed'"
-                  class="rounded-full bg-white/10 px-2 py-0.5 text-xs text-gray-300"
+              <div class="flex items-center justify-between gap-4">
+                <div class="flex items-center gap-3">
+                  <span class="w-24 shrink-0 text-gray-300">{{ formatDate(t.date) }}</span>
+                  <span class="text-gray-400">{{ t.categoryName ?? "Uncategorized" }}</span>
+                  <span
+                    v-if="t.status === 'unreviewed'"
+                    class="rounded-full bg-white/10 px-2 py-0.5 text-xs text-gray-300"
+                  >
+                    unreviewed
+                  </span>
+                </div>
+                <button
+                  type="button"
+                  class="shrink-0 cursor-pointer font-mono text-xs text-gray-500 transition-colors hover:text-gray-300"
+                  :title="copiedId === t.id ? 'Copied!' : 'Copy transaction ID'"
+                  @click="copyId(t.id)"
                 >
-                  unreviewed
-                </span>
+                  {{ copiedId === t.id ? "copied!" : `#${t.id}` }}
+                </button>
               </div>
-              <span
+              <p
+                v-if="t.originalName && t.originalName !== t.payee"
+                class="mt-0.5 truncate pl-27 text-xs text-gray-500"
+                :title="t.originalName"
+              >
+                {{ t.originalName }}
+              </p>
+              <p
                 v-if="t.notes"
-                class="truncate text-xs text-gray-500"
+                class="mt-0.5 truncate pl-27 text-xs text-gray-500"
                 :title="t.notes"
               >
                 {{ t.notes }}
-              </span>
+              </p>
             </li>
           </ul>
         </div>
