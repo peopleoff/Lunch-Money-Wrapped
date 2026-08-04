@@ -7,6 +7,8 @@ const { data: savedConfig, refresh: refreshConfig } = await useFetch("/api/confi
 // Form state
 const apiKey = ref("");
 const apiKeyTouched = ref(false);
+const anthropicKey = ref("");
+const anthropicKeyTouched = ref(false);
 const persons = ref<{ name: string; accountIds: number[] }[]>([]);
 
 // Populate form from saved config
@@ -14,6 +16,9 @@ watchEffect(() => {
   if (savedConfig.value) {
     if (!apiKeyTouched.value) {
       apiKey.value = savedConfig.value.hasApiKey ? `••••••••${savedConfig.value.apiKeyLast4}` : "";
+    }
+    if (!anthropicKeyTouched.value) {
+      anthropicKey.value = savedConfig.value.hasAnthropicKey ? `••••••••${savedConfig.value.anthropicKeyLast4}` : "";
     }
     const saved = savedConfig.value.persons.map(p => ({ ...p, accountIds: [...p.accountIds] }));
     persons.value = saved.length > 0 ? saved : [{ name: "", accountIds: [] }];
@@ -29,6 +34,54 @@ function onApiKeyInput() {
   apiKeyTouched.value = true;
   keyValidation.value = null;
   keyError.value = "";
+}
+
+// Anthropic API key
+const anthropicValidation = ref<{ valid: boolean } | null>(null);
+const anthropicTesting = ref(false);
+const anthropicError = ref("");
+const confirmDeleteAnthropicKey = ref(false);
+
+function onAnthropicKeyInput() {
+  anthropicKeyTouched.value = true;
+  anthropicValidation.value = null;
+  anthropicError.value = "";
+}
+
+async function testAnthropicConnection() {
+  if (!anthropicKey.value || !anthropicKeyTouched.value)
+    return;
+  anthropicTesting.value = true;
+  anthropicError.value = "";
+  try {
+    const result = await $fetch("/api/config/validate-anthropic-key", {
+      method: "POST",
+      body: { apiKey: anthropicKey.value },
+    });
+    anthropicValidation.value = result;
+    if (result.valid) {
+      await refreshConfig();
+      anthropicKeyTouched.value = false;
+      anthropicKey.value = `••••••••${savedConfig.value?.anthropicKeyLast4 ?? ""}`;
+    }
+    else {
+      anthropicError.value = "Invalid API key";
+    }
+  }
+  catch {
+    anthropicError.value = "Failed to test connection";
+  }
+  finally {
+    anthropicTesting.value = false;
+  }
+}
+
+async function removeAnthropicKey() {
+  await $fetch("/api/config/anthropic-key", { method: "DELETE" });
+  await refreshConfig();
+  anthropicKey.value = "";
+  anthropicKeyTouched.value = false;
+  anthropicValidation.value = null;
 }
 
 async function testConnection() {
@@ -156,7 +209,9 @@ async function saveNow() {
       },
     });
     autoSaveStatus.value = "saved";
-    setTimeout(() => { autoSaveStatus.value = "idle"; }, 2000);
+    setTimeout(() => {
+      autoSaveStatus.value = "idle";
+    }, 2000);
   }
   catch {
     autoSaveStatus.value = "error";
@@ -266,7 +321,7 @@ function accountLabel(account: Account): string {
             variant="ghost"
             size="xs"
             icon="i-lucide-trash-2"
-            @click="confirmDeleteKey = true"
+            @click="confirmDeleteKey = true;"
           >
             Remove
           </UButton>
@@ -275,6 +330,62 @@ function accountLabel(account: Account): string {
           Find your API key at <NuxtLink to="https://my.lunchmoney.app/developers" external>
             Lunch Money
           </NuxtLink> under Settings &rarr; Developers
+        </p>
+      </section>
+
+      <!-- Anthropic API Key Section -->
+      <section class="mb-8 rounded-2xl bg-white/5 p-6 ring-1 ring-white/10">
+        <h2 class="mb-4 font-display text-lg font-bold">
+          Anthropic API Key
+        </h2>
+        <p class="mb-4 text-sm text-gray-400">
+          Powers the finance chat assistant. Usage is billed to your Anthropic account.
+        </p>
+        <div class="flex gap-3">
+          <UFormField class="flex-1">
+            <UInput
+              v-model="anthropicKey"
+              type="text"
+              placeholder="sk-ant-..."
+              size="lg"
+              @input="onAnthropicKeyInput"
+            />
+          </UFormField>
+          <UButton
+            :loading="anthropicTesting"
+            :disabled="!anthropicKey || !anthropicKeyTouched"
+            color="neutral"
+            variant="subtle"
+            size="lg"
+            @click="testAnthropicConnection"
+          >
+            Test Connection
+          </UButton>
+        </div>
+        <p v-if="anthropicError" class="mt-2 text-sm text-red-400">
+          {{ anthropicError }}
+        </p>
+        <p v-else-if="anthropicValidation?.valid" class="mt-2 text-sm text-emerald-400">
+          Key verified
+        </p>
+        <div v-else-if="savedConfig?.hasAnthropicKey && !anthropicKeyTouched" class="mt-2 flex items-center gap-3">
+          <p class="text-sm text-gray-500">
+            API key is configured (ending in {{ savedConfig.anthropicKeyLast4 }})
+          </p>
+          <UButton
+            color="error"
+            variant="ghost"
+            size="xs"
+            icon="i-lucide-trash-2"
+            @click="confirmDeleteAnthropicKey = true;"
+          >
+            Remove
+          </UButton>
+        </div>
+        <p class="mt-3 text-xs text-gray-500">
+          Create a key at <NuxtLink to="https://console.anthropic.com/settings/keys" external>
+            console.anthropic.com
+          </NuxtLink>
         </p>
       </section>
 
@@ -317,7 +428,7 @@ function accountLabel(account: Account): string {
                 variant="ghost"
                 size="sm"
                 icon="i-lucide-trash-2"
-                @click="confirmDeletePerson = i"
+                @click="confirmDeletePerson = i;"
               />
             </div>
             <div v-if="accounts.length > 0" class="space-y-1">
@@ -393,11 +504,38 @@ function accountLabel(account: Account): string {
           <UButton
             color="neutral"
             variant="subtle"
-            @click="confirmDeleteKey = false"
+            @click="confirmDeleteKey = false;"
           >
             Cancel
           </UButton>
           <UButton color="error" @click="removeApiKey(); confirmDeleteKey = false">
+            Remove
+          </UButton>
+        </div>
+      </template>
+    </UModal>
+
+    <!-- Confirm: Remove Anthropic Key -->
+    <UModal
+      v-model:open="confirmDeleteAnthropicKey"
+      title="Remove Anthropic API Key?"
+      :close="false"
+    >
+      <template #body>
+        <p class="text-sm text-gray-400">
+          The finance chat assistant will stop working until you add a key again.
+        </p>
+      </template>
+      <template #footer>
+        <div class="flex justify-end gap-3">
+          <UButton
+            color="neutral"
+            variant="subtle"
+            @click="confirmDeleteAnthropicKey = false;"
+          >
+            Cancel
+          </UButton>
+          <UButton color="error" @click="removeAnthropicKey(); confirmDeleteAnthropicKey = false">
             Remove
           </UButton>
         </div>
@@ -420,7 +558,7 @@ function accountLabel(account: Account): string {
           <UButton
             color="neutral"
             variant="subtle"
-            @click="confirmDeletePerson = null"
+            @click="confirmDeletePerson = null;"
           >
             Cancel
           </UButton>

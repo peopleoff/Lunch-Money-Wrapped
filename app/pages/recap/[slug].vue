@@ -10,13 +10,18 @@ useHead({
   title: computed(() =>
     recap.value ? `${recap.value.monthName} ${recap.value.year}` : "Loading...",
   ),
-})
+});
 
 const slides = computed(() => {
-  if (!recap.value) return [];
+  if (!recap.value)
+    return [];
   const list = ["intro", "total"];
-  if (recap.value.hasHousehold) list.push("persons");
-  list.push("categories", "biggest", "comparison", "income", "outro");
+  if (recap.value.hasHousehold)
+    list.push("persons");
+  list.push("categories", "biggest", "comparison", "income");
+  if (recap.value.personIncomeSplits.some(p => p.hasIncome))
+    list.push("personIncome");
+  list.push("outro");
   return list;
 });
 
@@ -166,6 +171,11 @@ function handleClick(e: MouseEvent) {
       <RecapSlideIncome
         v-else-if="currentSlide === 'income'"
         key="income"
+        :recap="recap"
+      />
+      <RecapSlidePersonIncome
+        v-else-if="currentSlide === 'personIncome'"
+        key="personIncome"
         :recap="recap"
       />
       <RecapSlideOutro

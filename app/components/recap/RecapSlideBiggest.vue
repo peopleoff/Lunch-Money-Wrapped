@@ -4,7 +4,8 @@ import type { RecapData } from "~~/shared/types/recap";
 const props = defineProps<{ recap: RecapData }>();
 
 const colorMap = computed(() => {
-  if (!props.recap.hasHousehold) return {};
+  if (!props.recap.hasHousehold)
+    return {};
   return buildPersonColorMap(props.recap.persons.map(p => p.name));
 });
 

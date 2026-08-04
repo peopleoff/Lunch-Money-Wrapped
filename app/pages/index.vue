@@ -1,11 +1,11 @@
 <script setup lang="ts">
 useSeoMeta({
   description: "Spotify Wrapped-style monthly spending recaps for your household.",
-})
+});
 
 // Check if API key is configured
-const { data: config } = await useFetch("/api/config")
-const showWelcome = computed(() => !config.value?.hasApiKey)
+const { data: config } = await useFetch("/api/config");
+const showWelcome = computed(() => !config.value?.hasApiKey);
 
 const currentYear = 2026;
 const currentMonth = new Date().getMonth() + 1;
@@ -44,13 +44,27 @@ const months = computed(() =>
     <div class="deco-circle bg-pink-600/20 top-40 -right-20 h-48 w-48" />
     <div class="deco-circle bg-amber-600/15 bottom-20 left-1/3 h-56 w-56" />
 
-    <!-- Settings link -->
-    <NuxtLink
-      to="/settings"
-      class="fixed top-5 right-5 z-50 flex h-10 w-10 items-center justify-center rounded-xl bg-white/10 text-white/40 transition-colors hover:bg-white/20 hover:text-white"
-    >
-      <UIcon name="i-lucide-settings" class="h-5 w-5" />
-    </NuxtLink>
+    <!-- Duplicates + Chat + Settings links -->
+    <div class="fixed top-5 right-5 z-50 flex gap-2">
+      <NuxtLink
+        to="/duplicates"
+        class="flex h-10 w-10 items-center justify-center rounded-xl bg-white/10 text-white/40 transition-colors hover:bg-white/20 hover:text-white"
+      >
+        <UIcon name="i-lucide-copy" class="h-5 w-5" />
+      </NuxtLink>
+      <NuxtLink
+        to="/chat"
+        class="flex h-10 w-10 items-center justify-center rounded-xl bg-white/10 text-white/40 transition-colors hover:bg-white/20 hover:text-white"
+      >
+        <UIcon name="i-lucide-message-circle" class="h-5 w-5" />
+      </NuxtLink>
+      <NuxtLink
+        to="/settings"
+        class="flex h-10 w-10 items-center justify-center rounded-xl bg-white/10 text-white/40 transition-colors hover:bg-white/20 hover:text-white"
+      >
+        <UIcon name="i-lucide-settings" class="h-5 w-5" />
+      </NuxtLink>
+    </div>
 
     <div class="relative mx-auto max-w-2xl px-6 py-16">
       <h1 class="mb-2 text-center font-display text-7xl font-black tracking-tight">
